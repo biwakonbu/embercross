@@ -45,6 +45,8 @@ canvas{width:min(100vw,177.7778dvh)}
 }
 @media(max-aspect-ratio:4/5) and (max-height:600px){#command{padding-top:12px} #guidance{margin:8px 0 0} #command small{display:none}}
 #return{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:#10222ef0;border:1px solid #90a79c;border-radius:3px;padding:10px 14px;color:#fff1c8;font-size:13px;line-height:1.5;text-decoration:none;z-index:2}
+/* 一時停止を押した指の下に復帰リンクを出さない。 */
+canvas:not([data-stage="demo"]) ~ #return{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
 #return:focus-visible,#return:hover{outline:2px solid #ffc15f}
 #state{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
 @media(max-height:370px) and (orientation:landscape){#return{font-size:12px;padding:7px 9px}}
