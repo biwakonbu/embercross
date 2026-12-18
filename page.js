@@ -44,6 +44,15 @@
       });
     }
 
+    // ほかの画面やゲームへ移った後に、背後で音だけ鳴り続けないようにする。
+    function stopPv() {
+      if (!doc.pictureInPictureElement && !video.paused) video.pause();
+    }
+    doc.addEventListener('visibilitychange', function () {
+      if (doc.hidden) stopPv();
+    });
+    window.addEventListener('pagehide', stopPv);
+
     // 最後の source まで失敗したら、直接開くリンクを出す
     var sources = video.querySelectorAll('source');
     if (sources.length) {
