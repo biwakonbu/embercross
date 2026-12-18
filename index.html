@@ -2,28 +2,43 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://biwakonbu.github.io/embercross/">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EMBERCROSS">
 <meta property="og:url" content="https://biwakonbu.github.io/embercross/">
 <meta property="og:title" content="灯峡防衛線 | EMBERCROSS">
 <meta property="og:description" content="戦車隊を率いて川を越え、空中巡洋艦を撃墜せよ。PCとスマホで遊べるボクセル戦術アクション。">
-<meta property="og:image" content="https://biwakonbu.github.io/embercross/cover.png">
-<meta property="og:image:width" content="960">
-<meta property="og:image:height" content="540">
-<meta property="og:image:alt" content="桜が咲く川沿いの戦場で、戦車隊が空中巡洋艦を迎え撃つ様子">
+<meta property="og:image" content="https://biwakonbu.github.io/embercross/social.png">
+<meta property="og:image:secure_url" content="https://biwakonbu.github.io/embercross/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="灯峡防衛線のロゴと、桜の戦場で空中巡洋艦の主砲をかわす戦車隊">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="灯峡防衛線 | EMBERCROSS">
+<meta name="twitter:description" content="桜咲く戦場に、空中巡洋艦が迫る。PCとスマホで遊べるブラウザ体験版。">
+<meta name="twitter:image" content="https://biwakonbu.github.io/embercross/social.png">
+<meta name="twitter:image:alt" content="灯峡防衛線のタイトルと、桜の戦場を横切る空中巡洋艦の主砲">
+<meta name="boxel:share" content="https://biwakonbu.github.io/embercross/">
+<meta name="boxel:message" content="戦車隊を率いて、桜の戦場へ。『灯峡防衛線 / EMBERCROSS』ブラウザ体験版">
+<link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="./icon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="./icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="stylesheet" href="./share.css?v=12b6de9509">
+<script defer src="./share.js?v=ff461dfd9b"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>灯峡防衛線 | EMBERCROSS — ブラウザ試遊版</title>
 <meta name="description" content="見下ろし型リアルタイム戦術アクション「灯峡防衛線 / EMBERCROSS」の試遊ページ。指揮車「白鷺 01」と戦車隊で川を越え、空中巡洋艦を撃墜せよ。ブラウザですぐ遊べます。">
 <meta name="theme-color" content="#0b1330">
 <meta name="format-detection" content="telephone=no">
-<link rel="stylesheet" href="./style.css?v=volume1">
-<script src="./page.js?v=volume1" defer></script>
+<link rel="stylesheet" href="./style.css?v=dfae287481">
+<script src="./volume.js?v=1b82cdaccc" defer></script>
+<script src="./page.js?v=3bd58477c8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -70,7 +85,8 @@
   <nav class="hud-nav" aria-label="ページ内メニュー">
     <a href="#trailer">PV</a>
     <a href="#howto">遊び方</a>
-    <a class="hud-go" href="./play/?v=bd8f43352ba7#start">出撃</a>
+    <button type="button" data-share hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M10 1h5v5h-5V5L6 7v2l4 2v-1h5v5h-5v-2L5 10H1V6h4l5-3z"/></svg>シェア</button>
+    <a class="hud-go" data-launch href="./play/?v=7bd680ef7c#start">出撃</a>
   </nav>
 </header>
 
@@ -118,7 +134,7 @@
         <p class="hero-lead">桜咲く戦場に、空中巡洋艦が迫る。<br>川を越え、灯塔に届く前に撃ち落とせ。</p>
 
         <div class="hero-actions">
-          <a class="btn btn--go" href="./play/?v=bd8f43352ba7#start" data-go>
+          <a class="btn btn--go" data-launch href="./play/?v=7bd680ef7c#start" data-go>
             <svg class="ico ico--blink" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><use href="#i-play"/></svg>
             出撃する
           </a>
@@ -126,20 +142,20 @@
           <p class="key-hint" data-enter-hint hidden><kbd>Enter</kbd>でも出撃</p>
         </div>
 
-        <div class="sortie-volume" data-volume hidden>
-          <button class="volume-toggle" type="button" aria-pressed="false" aria-label="ゲームの音を出す" data-volume-toggle>
+        <div class="sortie-volume" data-trial-settings="embercross" hidden>
+          <button class="volume-toggle" type="button" aria-pressed="false" aria-label="ゲームの音を出す" data-mute>
             <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
               <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/>
               <path class="wave" d="M10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 3h1v1h1v2h1v4h-1v2h-1v1h-1v-2h1V5h-1z"/>
               <path class="cross" d="M10 6h1v1h1v1h1V7h1V6h1v2h-1v1h1v2h-1v-1h-1V9h-1v1h-1v1h-1V9h1V8h-1z"/>
             </svg>
-            <span>ゲーム音量</span>
+            <span>音量</span>
           </button>
-          <input type="range" id="sortie-level" min="0" max="100" step="1" value="0" autocomplete="off" aria-label="ゲーム音量">
-          <output for="sortie-level" data-volume-readout>消音</output>
+          <label>BGM<input type="range" data-channel="music" min="0" max="100" value="0" autocomplete="off" aria-label="ゲームのBGM"><output>0%</output></label>
+          <label>効果音<input type="range" data-channel="sfx" min="0" max="100" value="0" autocomplete="off" aria-label="ゲームの効果音"><output>0%</output></label>
         </div>
 
-        <p class="hero-note">スマホは横持ちがおすすめ。縦でも遊べます。<a href="./play/?v=bd8f43352ba7">自動演習を見る</a></p>
+        <p class="hero-note">スマホは横持ちがおすすめ。縦でも遊べます。<a data-launch href="./play/?v=7bd680ef7c">自動演習を見る</a></p>
       </div>
 
       <a class="pv-chip" href="#trailer" data-pv-play>
@@ -177,7 +193,7 @@
       <p class="pv-fallback" data-pv-fallback hidden>再生できないときは <a href="./media/trailer.mp4?v=quiet1">MP4を直接開く</a></p>
 
       <p class="pv-after">
-        <a class="btn" href="./play/?v=bd8f43352ba7#start">
+        <a class="btn" data-launch href="./play/?v=7bd680ef7c#start">
           <svg class="ico" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><use href="#i-play"/></svg>
           このまま出撃
         </a>
@@ -263,7 +279,7 @@
           </div>
           <div class="cmd">
             <dt>サウンド</dt>
-            <dd><kbd>M</kbd><span>かスピーカーで消音・解除。出撃前も戦闘中も音量を調整できます。</span></dd>
+            <dd><kbd>M</kbd><span>かスピーカーで消音・解除。出撃前も戦闘中も、BGMと効果音を別々に調整できます。</span></dd>
           </div>
           <div class="cmd">
             <dt>季節</dt>
@@ -302,12 +318,13 @@
       <h2 class="sortie-title" id="sortie-title">白鷺 01、出撃せよ。</h2>
       <p class="sortie-lead">自動演習を見ながら、好きなタイミングで<br>Enter かタップで出撃できます。</p>
       <div class="sortie-actions">
-        <a class="btn btn--go" href="./play/?v=bd8f43352ba7#start">
+        <a class="btn btn--go" data-launch href="./play/?v=7bd680ef7c#start">
           <svg class="ico ico--blink" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><use href="#i-play"/></svg>
           すぐ出撃する
         </a>
-        <a class="btn btn--ghost" href="./play/?v=bd8f43352ba7">自動演習を見る</a>
+        <a class="btn btn--ghost" data-launch href="./play/?v=7bd680ef7c">自動演習を見る</a>
       </div>
+      <button type="button" data-share hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M10 1h5v5h-5V5L6 7v2l4 2v-1h5v5h-5v-2L5 10H1V6h4l5-3z"/></svg>シェア</button>
     </div>
   </section>
 
@@ -322,7 +339,7 @@
     <a href="#top">先頭へ</a>
     <a href="#trailer">PV</a>
     <a href="#howto">遊び方</a>
-    <a href="./play/?v=bd8f43352ba7#start">出撃</a>
+    <a data-launch href="./play/?v=7bd680ef7c#start">出撃</a>
   </nav>
 </footer>
 

@@ -1,0 +1,30 @@
+.trial-share {
+  box-sizing:border-box; width:min(27rem,calc(100vw - 28px)); max-height:calc(100dvh - 32px);
+  margin:auto; padding:19px 22px 6px; border:2px solid #59dcea; border-radius:3px;
+  box-shadow:0 6px #040c21; background:#0b1530; color:#fff7e6; line-height:1.6;
+  font:600 14px/1.6 system-ui,sans-serif; text-align:left;
+}
+.trial-share[open]{display:block}
+.trial-share::backdrop{background:rgb(4 9 27 / 78%)}
+.trial-share header,.trial-share .trial-link,.trial-share .trial-destinations{display:flex;align-items:center;gap:8px}
+.trial-share header{justify-content:space-between}
+.trial-share h2{font-size:19px;letter-spacing:.05em;margin:0}
+.trial-share p{margin:8px 0 16px;overflow-wrap:anywhere}
+.trial-share p[role=status]{min-height:1.5em;margin:8px 0;color:#83ede7;font-size:12px}
+.trial-share button,.trial-share a,.trial-share input{
+  display:grid;place-items:center;flex:1 1 0;min-height:43px;min-width:0;
+  color:#fff6e0;background:#192f53;border:1px solid #52729a;
+  padding:6px;box-shadow:none;font:700 14px/1.4 system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  border-radius:2px;white-space:nowrap;touch-action:manipulation;
+}
+.trial-share [hidden]{display:none}
+.trial-share a:hover,.trial-share button:hover{border-color:#f5cc64}
+.trial-share :focus-visible{outline:2px solid #f5cc64;outline-offset:2px}
+.trial-share button[data-close]{flex:none;width:40px;color:#ffda76;background:none;border:0;font-size:25px}
+.trial-share [data-native]{margin-top:12px;width:100%}
+.trial-share .trial-link{margin-top:16px}
+.trial-share input{color:#d4effb;background:#081327;font:12px ui-monospace,monospace;cursor:text}
+.trial-share button[data-copy]{flex:none;min-width:110px;color:#101830;background:#ffcd58;border-color:#ffe99c;font-size:13px}
+@media(max-width:380px){.trial-share{padding:12px 14px 4px}}
+.trial-share input{box-sizing:border-box;text-align:left;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:469px){.trial-share .trial-link{display:grid;grid-template-columns:1fr}.trial-share input{width:100%}}

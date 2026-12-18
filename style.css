@@ -628,10 +628,10 @@ kbd {
 /* 出撃前の音量。紹介ページではゲーム音を再生しない。 */
 .sortie-volume {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 3.25em;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   column-gap: 12px;
-  width: min(100%, 21rem);
+  width: min(100%, 25rem);
   min-width: 0;
   margin-block: -4px;
   padding: 0 11px 0 0;
@@ -1468,4 +1468,33 @@ kbd {
   kbd {
     outline: 1px solid;
   }
+}
+
+.sortie-volume { gap: 0 14px; }
+.sortie-volume .volume-toggle { grid-row:span 2; border-right:1px solid #395275; flex-direction:column; gap:3px; padding:6px 12px; font-size:12px; margin:5px 0; }
+.sortie-volume .volume-toggle[aria-pressed="true"] { color:var(--gold); }
+.sortie-volume label { display:grid;grid-template-columns:43px minmax(0,1fr) 43px;align-items:center;gap:8px;font-size:13px }
+.sortie-volume input { height:37px }
+.sortie-volume label+label { border-top:1px solid #273b5c }
+.hud-nav [data-share],.plate [data-share] { display:flex; align-items:center; justify-content:center; gap:6px; background:transparent; color:var(--cyan); padding:0 9px; border:none; font:700 .91rem var(--font-ja); cursor:pointer; min-height:42px; white-space:nowrap }
+.hud-nav [data-share]:hover,.plate [data-share]:hover { color:var(--gold) }
+.plate [data-share] {margin:18px auto 0;}
+@media(max-width:545px) {
+  .hud-nav [data-share]{font-size:.83rem;padding:0 4px}
+  .hud-nav [data-share] svg{display:none}
+  .hud-nav{gap:1px}
+  .hud-nav a{padding:0 6px;font-size:.86rem}
+  .brand{gap:5px;letter-spacing:0;font-size:.9rem}
+  .sortie-volume{column-gap:9px}
+  .sortie-volume .volume-toggle{padding:5px 9px}
+  .sortie-volume label{gap:4px}
+}
+@media(max-width:375px) { .hud-bar .brand-name{display:none} .hud-nav [data-share] svg{display:block} }
+@media(max-width:345px) { .hud-nav [data-share] svg{display:none} }
+@media(max-height:465px) and (orientation:landscape) {
+  .sortie-volume{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);column-gap:9px;width:100%;max-width:493px}
+  .sortie-volume .volume-toggle{grid-row:1;padding:0 11px;min-height:35px}
+  .sortie-volume .volume-toggle span{display:none}
+  .sortie-volume label{grid-template-columns:auto minmax(0,1fr) 32px;gap:4px;font-size:12px}
+  .sortie-volume label+label{border-top:0}
 }
