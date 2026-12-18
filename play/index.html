@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<title>試遊版 | 灯峡防衛線 EMBERCROSS</title>
+<meta name="theme-color" content="#101c25">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="戦車隊を率いて川を渡り、空中巡洋艦から灯塔を守ろう。ブラウザで遊べるボクセル戦術アクション。">
+<link rel="canonical" href="https://biwakonbu.github.io/embercross/play/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://biwakonbu.github.io/embercross/play/">
+<meta property="og:title" content="灯峡防衛線 | EMBERCROSS">
+<meta property="og:description" content="戦車隊を指揮して空中巡洋艦を撃墜しよう。Boxel Editorで作ったボクセルを使ったブラウザゲーム。">
+<meta property="og:image" content="https://biwakonbu.github.io/embercross/cover.png">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="540">
+<meta property="og:image:alt" content="川岸の戦車隊と空中巡洋艦の戦い">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2313212f'/%3E%3Cpath d='M16 5v22M4 7l12 8 12-8M6 14l10 7 10-7' fill='none' stroke='%23ffc35c' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overscroll-behavior:none;overflow:hidden;background:#101c25;color:#fce8ac;height:100%;font:600 15px system-ui,sans-serif}
+body{display:grid;place-items:center}canvas{display:block;touch-action:none;width:min(100vw,177.7778vh);height:auto;outline:none;cursor:crosshair;image-rendering:pixelated;user-select:none}
+#hint{position:absolute;letter-spacing:2px;background:#131e28;padding:16px;border-bottom:2px solid #ffaa45}
+#command,#banner{display:none}
+canvas{width:min(100vw,177.7778dvh)}
+@media(orientation:landscape){canvas{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right))}}
+@media(max-aspect-ratio:4/5){
+ body{height:100dvh;background:linear-gradient(180deg,#192e3a,#0c1a25 65%);grid-template-rows:1fr auto 1fr}
+ canvas{grid-row:2;box-shadow:0 1px #67767a,0 -1px #67767a,0 18px 38px #040d1366}
+ #banner,#command{display:block;width:min(90%,450px);text-align:center}
+ #banner{grid-row:1;align-self:end;margin-bottom:min(4vh,28px)}
+ #banner b{display:block;color:#fff2ce;font-size:clamp(20px,6vw,30px);letter-spacing:.12em;margin:.4em 0 0 .12em}
+ #banner span{font:800 11px ui-monospace,monospace;letter-spacing:.34em;color:#ffbe59}
+ #command{grid-row:3;align-self:start;padding-top:min(4vh,26px)}
+ #actions{display:flex;gap:8px}
+ button{flex:1;min-height:50px;font:700 clamp(13px,3.5vw,16px) system-ui,sans-serif;border:1px solid #477683;background:#173544;color:#a9f5e6;box-shadow:0 3px #08121a;border-radius:3px;touch-action:manipulation}
+ button[hidden]{display:none}
+ button:first-child{background:#ffc15f;color:#192433;border-color:#ffe6a8}
+ button:active{filter:brightness(1.16);transform:translateY(2px)}
+ button:disabled{background:#192c38;color:#89a8b1;border-color:#354d57}
+ #guidance{margin:16px 0 6px;line-height:1.45;color:#d3e2e5;font-size:clamp(12px,3.3vw,15px)}
+ #command small{font-size:12px;color:#90b0be}
+}
+@media(max-aspect-ratio:4/5) and (max-height:600px){#command{padding-top:12px} #guidance{margin:8px 0 0} #command small{display:none}}
+#return{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:#10222ef0;border:1px solid #90a79c;border-radius:3px;padding:10px 14px;color:#fff1c8;font-size:13px;line-height:1.5;text-decoration:none;z-index:2}
+#return:focus-visible,#return:hover{outline:2px solid #ffc15f}
+#state{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+@media(max-height:370px) and (orientation:landscape){#return{font-size:12px;padding:7px 9px}}
+</style></head>
+<body><canvas width="960" height="540" tabindex="0" aria-label="灯峡防衛線。Enter で出撃、WASD またはクリックで移動、クリックで敵を選択、Q で支援攻撃、E で修理、スペースで一時停止。"></canvas>
+<header id="banner"><span>EMBERCROSS</span><b>灯峡防衛線</b></header>
+<section id="command" aria-label="戦闘操作">
+<div id="actions">
+<button id="primary" disabled>準備中</button>
+<button id="secondary" hidden></button>
+<button id="suspend" hidden>一時停止</button>
+</div>
+<p id="guidance">戦車隊を率いて川を渡り、敵の飛行艇を撃墜しよう。</p>
+<small>横向きにすると戦場が大きく見えます。</small>
+</section>
+<a id="return" href="../">← 紹介ページへ</a>
+<span id="state" role="status" aria-live="polite"></span>
+<div id="hint">EMBERCROSS　·　地形を展開中</div>
+<noscript>プレイするには JavaScript を有効にしてください。</noscript>
+<script defer src="./game-98e910cd5453.js" integrity="sha256-mOkQzVRT3VJK3QoOergfV1XVIAqk6XR0SPde4Fh5KxM="></script>
+</body></html>
