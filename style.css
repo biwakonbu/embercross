@@ -624,6 +624,88 @@ kbd {
   white-space: nowrap;
 }
 
+
+/* 出撃前の音量。紹介ページではゲーム音を再生しない。 */
+.sortie-volume {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 3.25em;
+  align-items: center;
+  column-gap: 12px;
+  width: min(100%, 21rem);
+  min-width: 0;
+  margin-block: -4px;
+  padding: 0 11px 0 0;
+  background: rgba(6, 11, 30, .9);
+  border: 2px solid #395275;
+  color: var(--cream);
+  font-size: .875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.volume-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 6px 0 12px;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.volume-toggle svg { width: 20px; height: 20px; fill: var(--cyan); }
+.volume-toggle[aria-pressed=false] .wave,
+.volume-toggle[aria-pressed=true] .cross { display: none; }
+.volume-toggle:hover, .volume-toggle[aria-pressed=true] svg { color: var(--gold); fill: var(--gold); }
+.sortie-volume output { text-align: right; color: var(--cyan); }
+.sortie-volume input {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.sortie-volume input::-webkit-slider-runnable-track {
+  background: repeating-linear-gradient(90deg, #56859c 0 8px, transparent 8px 10px);
+  height: 8px;
+}
+.sortie-volume input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 20px;
+  width: 14px;
+  margin-top: -6px;
+  border: 2px solid var(--navy-950);
+  background: var(--gold);
+  box-shadow: inset 0 2px var(--gold-hi), inset 0 -2px var(--gold-lo);
+}
+.sortie-volume input::-moz-range-track {
+  background: repeating-linear-gradient(90deg, #56859c 0 8px, transparent 8px 10px);
+  height: 8px;
+}
+.sortie-volume input::-moz-range-thumb {
+  height: 16px;
+  width: 10px;
+  border: 2px solid var(--navy-950);
+  border-radius: 0;
+  background: var(--gold);
+}
+
+@media (max-width: 349px) {
+  .hero-actions { gap: 8px; }
+  .hero-actions .btn--go { flex-basis: 9rem; }
+  .hero-actions .btn { padding-inline: 12px; }
+}
+@media (orientation: landscape) and (max-height: 410px) {
+  .hero .hero-main { row-gap: 4px; }
+  .sortie-volume { margin-block: 0; }
+}
+
 /* PVへの入口(戦闘シーンの小窓) */
 .pv-chip {
   --edge: var(--gold);

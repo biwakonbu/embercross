@@ -44,16 +44,25 @@ canvas{width:min(100vw,177.7778dvh)}
  #command small{font-size:12px;color:#90b0be}
 }
 @media(max-aspect-ratio:4/5) and (max-height:600px){#command{padding-top:12px} #guidance{margin:8px 0 0} #command small{display:none}}
-#sound{position:fixed;z-index:3;display:flex;align-items:center;justify-content:center;gap:5px;width:auto;height:var(--sound-size);min-height:0;min-width:var(--sound-size);padding:0 6px;line-height:1;touch-action:manipulation;cursor:pointer;white-space:nowrap;background:#0c2132ef;color:#fff4cd;border:1px solid #618898;border-radius:2px;font:700 12px system-ui,sans-serif;box-shadow:0 2px #091925}
-#sound[data-corner=portrait]{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));height:40px;min-width:40px}
+#audioControls{position:fixed;z-index:3;display:flex;align-items:center;gap:0;--sound-size:40px}
+#audioControls[data-corner=portrait]{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));}
+#audioControls button{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;height:var(--sound-size);min-height:0;min-width:var(--sound-size);padding:0 6px;line-height:1;touch-action:manipulation;cursor:pointer;white-space:nowrap;background:#0c2132f5;color:#fff4cd;border:1px solid #618898;border-radius:2px;font:700 12px system-ui,sans-serif;box-shadow:0 2px #091925}
+#audioControls #adjust{border-left:0;color:#a7ebed;font-variant-numeric:tabular-nums;min-width:54px}
+#adjust:after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:5px}
+#adjust[aria-expanded=true]:after{transform:rotate(180deg);margin-top:-4px}
 #sound svg{width:19px;height:19px;fill:currentColor}
-#sound[data-sound=ready]{color:#ffda75;border-color:#d4af67}
-#sound:is(:focus-visible,:hover){color:#ffda75;outline:2px solid #ffcb6b;outline-offset:1px}
-#sound[hidden],#sound span:empty,#sound[data-sound=on] .silent,#sound:not([data-sound=on]) .ring{display:none}
-@media(max-width:660px) and (orientation:landscape){#sound span{display:none}}
+#audioControls #sound[data-sound=ready]{color:#ffda75;border-color:#d4af67}
+#audioControls button:is(:focus-visible,:hover),#volume:focus-visible{color:#ffda75;outline:2px solid #ffcb6b;outline-offset:1px;z-index:1}
+#audioControls[hidden],#audioControls [hidden],#sound span:empty,#sound[data-sound=on] .silent,#sound:not([data-sound=on]) .ring{display:none}
+#volumeBox{display:grid;position:absolute;top:calc(100% + 7px);right:0;width:min(234px,68vw);grid-template-columns:1fr auto;padding:12px 14px 4px;gap:2px;font:700 13px system-ui,sans-serif;background:#0c2132f7;color:#fff4cd;box-shadow:0 3px #091925;border:1px solid #618898}
+#volumeBox output{color:#a7ebed;font:700 14px ui-monospace,monospace}
+#volume{width:100%;margin:0;grid-column:1/-1;cursor:pointer;height:42px;touch-action:pan-y;accent-color:#ffcb6b}
+#audioControls[data-corner=portrait] #volumeBox{right:auto;left:0}
+#audioControls[data-corner=demo] #volumeBox{right:auto;left:50%;transform:translateX(-50%)}
+@media(max-width:740px) and (orientation:landscape){#sound span{display:none}}
 #return{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));background:#10222ef0;border:1px solid #90a79c;border-radius:3px;padding:10px 14px;color:#fff1c8;font-size:13px;line-height:1.5;text-decoration:none;z-index:2}
 /* 一時停止を押した指の下に復帰リンクを出さない。 */
-canvas:not([data-stage="demo"]) ~ #return{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
+@media(min-aspect-ratio:4/5){canvas:not([data-stage="demo"]) ~ #return{right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
 #return:focus-visible,#return:hover{outline:2px solid #ffc15f}
 #state{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
 @media(max-height:370px) and (orientation:landscape){#return{font-size:12px;padding:7px 9px}}
@@ -69,15 +78,22 @@ canvas:not([data-stage="demo"]) ~ #return{right:auto;left:50%;transform:translat
 <p id="guidance">戦車隊を率いて川を渡り、敵の飛行艇を撃墜しよう。</p>
 <small>横向きにすると戦場が大きく見えます。</small>
 </section>
-<button id="sound" type="button" hidden aria-label="音声を切り替え" aria-pressed="false" aria-keyshortcuts="M">
+<div id="audioControls" role="group" aria-label="ゲーム音量" hidden>
+<button id="sound" type="button" aria-label="音声を切り替え" aria-pressed="false" aria-keyshortcuts="M">
 <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
 <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1z"/>
 <path class="ring" d="M10 5h1v1h1v4h-1v1h-1V9h1V7h-1zM12 3h1v1h1v2h1v4h-1v2h-1v1h-1v-2h1V5h-1z"/>
 <path class="silent" d="M10 6h1v1h1v1h1V7h1V6h1v2h-1v1h1v2h-1v-1h-1V9h-1v1h-1v1h-1V9h1V8h-1z"/>
 </svg><span></span></button>
+<button type="button" id="adjust" aria-controls="volumeBox" aria-expanded="false" title="音量を調整"><span>音量</span></button>
+<div id="volumeBox" hidden>
+<label for="volume">ゲーム音量</label><output for="volume">0%</output>
+<input type="range" id="volume" min="0" max="100" step="1" value="0" autocomplete="off">
+</div>
+</div>
 <a id="return" href="../">← 紹介ページへ</a>
 <span id="state" role="status" aria-live="polite"></span>
 <div id="hint">EMBERCROSS　·　地形を展開中</div>
 <noscript>プレイするには JavaScript を有効にしてください。</noscript>
-<script defer src="./game-e4bbc0ddeba2.js" integrity="sha256-5LvA3euiiPfzUa6nhBXYfwBmLSQwc6punsf6xfU2DZU="></script>
+<script defer src="./game-bd8f43352ba7.js" integrity="sha256-vY9DNSunh1gNiofzmLcVx1/TvjT5I01bLPZt4SGTSU0="></script>
 </body></html>

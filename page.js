@@ -9,6 +9,52 @@
   var goLink = doc.querySelector('[data-go]');
   var enterHint = doc.querySelector('[data-enter-hint]');
 
+  // ゲーム用の音量はこのページ内で試聴しない。出撃時だけ同じタブに渡す。
+  var setup = doc.querySelector('[data-volume]');
+  var level = doc.getElementById('sortie-level');
+  var speaker = doc.querySelector('[data-volume-toggle]');
+  var readout = doc.querySelector('[data-volume-readout]');
+  var nextKey = 'embercross.audio.start.v1';
+  var lastKey = 'embercross.audio.last.v1';
+  var last = 20;
+  function setLevel(n) {
+    level.value = n;
+    var value = n ? n + '%' : '消音';
+    readout.textContent = value;
+    level.setAttribute('aria-valuetext', value);
+    if (n) last = n;
+    speaker.setAttribute('aria-pressed', String(n > 0));
+    speaker.setAttribute('aria-label', n ? 'ゲームを消音' : 'ゲームの音を出す ' + last + '%');
+  }
+  function handoff(link) {
+    if (!level) return;
+    try {
+      sessionStorage.removeItem(nextKey);
+      if (!level.valueAsNumber) return;
+      sessionStorage.setItem(nextKey, JSON.stringify({
+        at: Date.now(), path: link.pathname + link.hash, level: level.valueAsNumber
+      }));
+    } catch (err) {
+      // 保存を禁止しているブラウザでは消音のまま出撃できる。
+    }
+  }
+  if (setup && level && speaker && readout) {
+    try {
+      var saved = Number(localStorage.getItem(lastKey));
+      if (Number.isInteger(saved) && saved > 0 && saved <= 100) last = saved;
+    } catch (err) {}
+    setLevel(0);
+    setup.hidden = false;
+    level.addEventListener('input', function () { setLevel(level.valueAsNumber); });
+    speaker.addEventListener('click', function () { setLevel(level.valueAsNumber ? 0 : last); });
+    Array.prototype.forEach.call(doc.querySelectorAll('a[href^="./play/"]'), function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        handoff(link);
+      });
+    });
+  }
+
   /* ---- 戦闘PV:押されたときだけ読み込んで再生する ---- */
 
   function showFallback() {
@@ -33,6 +79,8 @@
   }
 
   if (video) {
+    // PV は独立した音量で始め、再生中のユーザー調整を上書きしない。
+    try { video.volume = 0.6; } catch (err) {}
     if (startBtn) {
       startBtn.hidden = false;
       startBtn.addEventListener('click', function () {
@@ -89,12 +137,13 @@
 
       // 何かにフォーカスがあるときは、その要素の操作を優先する
       var active = doc.activeElement;
-      if (active && active !== doc.body && active !== doc.documentElement) return;
+      if (active && active !== doc.body && active !== doc.documentElement && active !== level) return;
 
       // 出撃ボタンが見えているときだけ有効
       var rect = goLink.getBoundingClientRect();
       if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
 
+      handoff(goLink);
       window.location.assign(goLink.href);
     });
   }
