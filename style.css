@@ -625,7 +625,7 @@ kbd {
 }
 
 
-/* 出撃前の音量。紹介ページではゲーム音を再生しない。 */
+/* 出撃前の音量。選択した音だけを試聴できる。 */
 .sortie-volume {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -1470,12 +1470,27 @@ kbd {
   }
 }
 
-.sortie-volume { gap: 0 14px; }
-.sortie-volume .volume-toggle { grid-row:span 2; border-right:1px solid #395275; flex-direction:column; gap:3px; padding:6px 12px; font-size:12px; margin:5px 0; }
+.sortie-volume { grid-template-columns:auto minmax(0,1fr) 36px; gap:0 7px; padding-right:4px; }
+.sortie-volume .volume-toggle { grid-row:span 2; border-right:1px solid #395275; flex-direction:column; justify-content:center; gap:3px; padding:6px 12px; font-size:12px; margin:5px 0; }
 .sortie-volume .volume-toggle[aria-pressed="true"] { color:var(--gold); }
 .sortie-volume label { display:grid;grid-template-columns:43px minmax(0,1fr) 43px;align-items:center;gap:8px;font-size:13px }
 .sortie-volume input { height:37px }
-.sortie-volume label+label { border-top:1px solid #273b5c }
+.sortie-volume [data-audition] {
+  display:grid; place-items:center; min-height:36px; width:100%; border:0;
+  background:transparent; color:var(--cyan); padding:0; cursor:pointer;
+}
+.sortie-volume [data-audition]::before {
+  content:""; background:currentColor; width:12px; height:14px;
+  clip-path:polygon(0 0,25% 0,25% 14%,50% 14%,50% 28%,75% 28%,75% 42%,100% 42%,100% 58%,75% 58%,75% 72%,50% 72%,50% 86%,25% 86%,25% 100%,0 100%);
+}
+.sortie-volume [data-audition][aria-pressed=true]::before {
+  clip-path:none; width:12px; height:12px; color:var(--gold);
+}
+.sortie-volume [data-audition]:disabled { color:#506983; cursor:default }
+.sortie-volume [data-audition]:hover:enabled { color:var(--gold); background:#192f53 }
+.sortie-volume [data-audition-status] { grid-column:1/-1; margin:0; padding:6px 10px; font-size:13px; color:var(--gold) }
+.sortie-volume [data-audition-status]:empty { display:none }
+.sortie-volume label~label { border-top:1px solid #273b5c }
 .hud-nav [data-share],.plate [data-share] { display:flex; align-items:center; justify-content:center; gap:6px; background:transparent; color:var(--cyan); padding:0 9px; border:none; font:700 .91rem var(--font-ja); cursor:pointer; min-height:42px; white-space:nowrap }
 .hud-nav [data-share]:hover,.plate [data-share]:hover { color:var(--gold) }
 .plate [data-share] {margin:18px auto 0;}
@@ -1485,16 +1500,16 @@ kbd {
   .hud-nav{gap:1px}
   .hud-nav a{padding:0 6px;font-size:.86rem}
   .brand{gap:5px;letter-spacing:0;font-size:.9rem}
-  .sortie-volume{column-gap:9px}
+  .sortie-volume{column-gap:4px}
   .sortie-volume .volume-toggle{padding:5px 9px}
   .sortie-volume label{gap:4px}
 }
 @media(max-width:375px) { .hud-bar .brand-name{display:none} .hud-nav [data-share] svg{display:block} }
 @media(max-width:345px) { .hud-nav [data-share] svg{display:none} }
-@media(max-height:465px) and (orientation:landscape) {
-  .sortie-volume{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);column-gap:9px;width:100%;max-width:493px}
+@media(min-width:748px) and (max-height:465px) and (orientation:landscape) {
+  .sortie-volume{grid-template-columns:auto minmax(0,1fr) 32px minmax(0,1fr) 32px;column-gap:4px;width:100%;max-width:493px}
   .sortie-volume .volume-toggle{grid-row:1;padding:0 11px;min-height:35px}
   .sortie-volume .volume-toggle span{display:none}
   .sortie-volume label{grid-template-columns:auto minmax(0,1fr) 32px;gap:4px;font-size:12px}
-  .sortie-volume label+label{border-top:0}
+  .sortie-volume label~label{border-top:0}
 }
