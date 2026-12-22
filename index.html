@@ -40,6 +40,9 @@
 <script src="./volume.js?v=1b82cdaccc" defer></script>
 <script src="./audition.js?v=5325ed0345ec" defer></script>
 <script src="./page.js?v=3bd58477c8" defer></script>
+<link rel="stylesheet" href="./showcase.css?v=a565eedf3607">
+<script defer src="./showcase.js?v=2a009be584a3"></script>
+<link rel="stylesheet" href="./boxel-placement.css">
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -83,11 +86,11 @@
     <svg class="brand-mark" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><use href="#i-mark"/></svg>
     <span class="brand-name">灯峡防衛線</span>
   </a>
-  <nav class="hud-nav" aria-label="ページ内メニュー">
+  <nav class="hud-nav" aria-label="ページ内メニュー"><a class="tour" data-launch href="./play/?v=bda5b0813b">自動演習</a>
     <a href="#trailer">PV</a>
     <a href="#howto">遊び方</a>
     <button type="button" data-share hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M10 1h5v5h-5V5L6 7v2l4 2v-1h5v5h-5v-2L5 10H1V6h4l5-3z"/></svg>シェア</button>
-    <a class="hud-go" data-launch href="./play/?v=897d1d1640#start">出撃</a>
+    <a class="hud-go" data-launch href="./play/?v=bda5b0813b#start">出撃</a>
   </nav>
 </header>
 
@@ -102,6 +105,7 @@
       <span></span><span></span><span></span><span></span><span></span><span></span>
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
+    <div data-production="invasion"><img class="actor" alt="" aria-hidden="true"></div>
     <div class="hero-frame" aria-hidden="true"></div>
 
     <div class="hero-inner">
@@ -132,12 +136,13 @@
           </svg>
         </h1>
 
-        <p class="hero-lead">桜咲く戦場に、空中巡洋艦が迫る。<br>川を越え、灯塔に届く前に撃ち落とせ。</p>
+        <p class="hero-lead concise">川を渡り、灯塔に迫る空中巡洋艦を撃て。</p>
+        <p class="hero-lead regular">桜咲く戦場に、空中巡洋艦が迫る。<br>川を越え、灯塔に届く前に撃ち落とせ。</p>
 
         <div class="hero-actions">
-          <a class="btn btn--go" data-launch href="./play/?v=897d1d1640#start" data-go>
+          <a class="btn btn--go" data-launch href="./play/?v=bda5b0813b#start" data-go>
             <svg class="ico ico--blink" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><use href="#i-play"/></svg>
-            出撃する
+            <span class="trial-label">試遊版</span>出撃する
           </a>
           <a class="btn btn--ghost" href="#howto">遊び方</a>
           <p class="key-hint" data-enter-hint hidden><kbd>Enter</kbd>でも出撃</p>
@@ -159,7 +164,7 @@
           <span data-audition-status role="status"></span>
         </div>
 
-        <p class="hero-note">スマホは横持ちがおすすめ。縦でも遊べます。<a data-launch href="./play/?v=897d1d1640">自動演習を見る</a></p>
+        <p class="hero-note">スマホは横持ちがおすすめ。縦でも遊べます。<a data-launch href="./play/?v=bda5b0813b">自動演習を見る</a></p>
       </div>
 
       <a class="pv-chip" href="#trailer" data-pv-play>
@@ -197,7 +202,7 @@
       <p class="pv-fallback" data-pv-fallback hidden>再生できないときは <a href="./media/trailer.mp4?v=quiet1">MP4を直接開く</a></p>
 
       <p class="pv-after">
-        <a class="btn" data-launch href="./play/?v=897d1d1640#start">
+        <a class="btn" data-launch href="./play/?v=bda5b0813b#start">
           <svg class="ico" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><use href="#i-play"/></svg>
           このまま出撃
         </a>
@@ -322,11 +327,11 @@
       <h2 class="sortie-title" id="sortie-title">白鷺 01、出撃せよ。</h2>
       <p class="sortie-lead">自動演習を見ながら、好きなタイミングで<br>Enter かタップで出撃できます。</p>
       <div class="sortie-actions">
-        <a class="btn btn--go" data-launch href="./play/?v=897d1d1640#start">
+        <a class="btn btn--go" data-launch href="./play/?v=bda5b0813b#start">
           <svg class="ico ico--blink" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><use href="#i-play"/></svg>
           すぐ出撃する
         </a>
-        <a class="btn btn--ghost" data-launch href="./play/?v=897d1d1640">自動演習を見る</a>
+        <a class="btn btn--ghost" data-launch href="./play/?v=bda5b0813b">自動演習を見る</a>
       </div>
       <button type="button" data-share hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"><path d="M10 1h5v5h-5V5L6 7v2l4 2v-1h5v5h-5v-2L5 10H1V6h4l5-3z"/></svg>シェア</button>
     </div>
@@ -343,7 +348,7 @@
     <a href="#top">先頭へ</a>
     <a href="#trailer">PV</a>
     <a href="#howto">遊び方</a>
-    <a data-launch href="./play/?v=897d1d1640#start">出撃</a>
+    <a data-launch href="./play/?v=bda5b0813b#start">出撃</a>
   </nav>
 </footer>
 

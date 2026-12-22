@@ -1,0 +1,150 @@
+/* 戦場はネイティブのピクセル、主役は画面密度別に3Dから書き出した輪郭を使う。 */
+[data-production] {
+  pointer-events:none;
+}
+[data-production] .actor,[data-production] .companion,[data-production] .lantern {
+  display:block;
+  visibility:hidden;
+  position:absolute;
+  inset:auto;
+  max-width:none;
+  object-fit:contain;
+  image-rendering:auto;
+}
+[data-production][data-loaded=yes] :is(.actor,.companion,.lantern) {visibility:visible}
+[data-production=harbor] {
+  --bird-size:4;
+  --bird-x:433;
+  --bird-y:261;
+  --leap:21;
+}
+[data-production=harbor] .actor {
+  /* 羽ばたきと灯りを合成するときも、背後の絵と操作欄の再描画を分ける。 */
+  will-change:translate;
+  filter:drop-shadow(0 2px 0 #18133186);
+}
+[data-production=harbor] .lantern {
+  opacity:var(--beam,0);
+  background:radial-gradient(circle,#fff8ca 0%,#ffc15a88 9%,#ffa23840 32%,transparent 69%);
+  mix-blend-mode:screen;
+}
+@media (orientation:landscape) and (max-width:1100px) and (max-height:490px) {
+  .art img.scene {object-position:64% 45%}
+  [data-production=harbor] {--bird-y:248;--bird-size:3.54}
+}
+[data-production=invasion] {
+  --ship-width:42;
+  --ship-x:73;
+  --ship-y:20;
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+}
+[data-production=invasion] .actor {
+  width:calc(var(--ship-width) * 1%);
+  height:auto;
+  aspect-ratio:228/183;
+  left:calc((var(--ship-x) - var(--ship-width)*.55)*1%);
+  top:calc(var(--ship-y)*1% - var(--ship-width)*.386vw);
+  filter:drop-shadow(0 3px #130f2d9e) drop-shadow(-12px 32px 4px #070920a8);
+}
+@media (orientation:portrait), (max-width:559px) {
+  [data-production=invasion] {--ship-width:69;--ship-y:11}
+  .hero:has([data-production=invasion]) .hero-inner {padding-top:43vw}
+  .hero:has([data-production=invasion]) .hero-lead {font-size:clamp(13px,4.2vw,19px)}
+}
+@media (orientation:landscape) and (max-height:480px) and (min-width:560px) {
+  [data-production=invasion] {--ship-width:31;--ship-x:var(--boxel-approach,71);--ship-y:19}
+  .hero:has([data-production=invasion]) .pv-chip {grid-template-columns:48px 1fr;width:184px;align-items:center;gap:5px;padding:5px}
+  .hero:has([data-production=invasion]) .pv-chip-text {padding:0}
+  .hero:has([data-production=invasion]) .pv-chip-text strong {font-size:14px}
+  .hero:has([data-production=invasion]) .hero-inner {padding-block:8px}
+  .hero:has([data-production=invasion]) .hero-main {gap:6px}
+  .hero:has([data-production=invasion]) .hero-note {display:none}
+}
+
+
+[data-production=harbor] img.scene {z-index:-1}
+[data-production=harbor] img.actor {z-index:0}
+
+/* 出撃の矢印と拡大時の再生印は読める大きさを保つ。 */
+.hero .ico--blink {animation:none}
+.reel {flex-shrink:0}
+@media(orientation:portrait) {
+  .hero-note a {margin-left:0}
+  .hero-kicker {background:#071328b5;padding-right:.6em}
+  [data-production=harbor]:after {background:linear-gradient(0deg,#101830 0% 6%,transparent 22%),linear-gradient(90deg,#10183080 0%,transparent 19%)}
+}
+@media(orientation:landscape) and (max-height:480px) {
+  .pv-chip-play {width:20px;height:20px;margin:-10px 0 0 -10px;box-shadow:0 0 0 2px #091127}
+  .pv-chip .ico {width:14px;height:14px}
+  .hero:has([data-production=invasion]) .hero-main {gap:4px}
+  .hero:has([data-production=invasion]) .hero-inner {padding-block:8px 10px}
+}
+@media(orientation:landscape) and (min-width:550px) and (max-width:1100px) and (max-height:490px) {
+  .hero:has([data-production=harbor]) {min-height:calc(100svh - 44px)}
+  .hero:has([data-production=harbor]) .wrap {padding-block:calc(var(--boxel-lead-in,20)*1px)}
+  .hero:has([data-production=harbor]) .kicker {display:none}
+  .hero:has([data-production=harbor]) .sound-note {font-size:11px}
+}
+
+.hero-lead.concise {display:none}
+/* 小さな横画面は二つの音量を同じ段に置き、ラベルとスライダーの高さを保つ。 */
+@media(orientation:landscape) and (min-width:550px) and (max-width:1100px) and (max-height:365px) {
+  .hero-lead.concise {display:block}
+  .hero-lead.regular {display:none}
+  .hero:has([data-production=invasion]) .hero-inner {grid-template-columns:minmax(0,1fr);position:relative;gap:0;padding-block:8px 12px}
+  .hero:has([data-production=invasion]) .hero-main {gap:4px}
+  .hero:has([data-production=invasion]) .hero-kicker {display:none}
+  .hero:has([data-production=invasion]) .pv-chip {position:absolute;right:var(--gutter);bottom:77px}
+  .hero:has([data-production=invasion]) .hero-lead {font-size:14px}
+  .hero:has([data-production=invasion]) .hero-actions .btn {min-height:45px;padding-block:5px}
+  .hero:has([data-production=invasion]) .sortie-volume {grid-template-columns:44px minmax(0,1fr) 44px minmax(0,1fr) 44px;gap:5px;width:100%;max-width:none;margin:0}
+  .hero:has([data-production=invasion]) .sortie-volume .volume-toggle {grid-row:1;padding:0;justify-content:center;min-height:44px}
+  .sortie-volume .volume-toggle span {display:none}
+  .hero:has([data-production=invasion]) .sortie-volume label {grid-template-columns:auto minmax(0,1fr) 34px;gap:5px;font-size:13px;border:0}
+  .sortie-volume [data-audition] {min-height:44px}
+  .hero:has([data-production=harbor]) .art {width:68%;height:calc(100% - 72px);margin-right:0}
+  .hero:has([data-production=harbor]) .art:after {background:linear-gradient(90deg,#101830 0%,#101830c4 17%,transparent 42%),linear-gradient(0deg,#101830,transparent 13%)}
+  .hero:has([data-production=harbor]) .wrap {padding-block:calc(var(--boxel-lead-in,10)*.5px) 3px}
+  .hero:has([data-production=harbor]) .lead {width:100%}
+  .hero:has([data-production=harbor]) .lead .actions {width:48%;margin-top:9px}
+  .hero:has([data-production=harbor]) .intro {margin-top:5px}
+  .hero:has([data-production=harbor]) .sound {margin:6px 0 0;padding:1px 0 2px;max-width:none;width:100%;grid-template-columns:60px minmax(0,1fr) 44px minmax(0,1fr) 44px;gap:0 5px;background:#101830}
+  .hero:has([data-production=harbor]) .sound label {grid-template-columns:auto minmax(0,1fr) 36px;font-size:13px;gap:5px}
+  .hero:has([data-production=harbor]) .sound button {grid-row:1;min-height:44px}
+  .hero:has([data-production=harbor]) .sound [data-mute] {grid-column:1}
+  .hero:has([data-production=harbor]) .sound [data-audition=music] {grid-column:3}
+  .hero:has([data-production=harbor]) .sound [data-audition=sfx] {grid-column:5}
+  .hero:has([data-production=harbor]) .sound .sound-note {font-size:12px;margin-top:0;text-align:center}
+  .hero:has([data-production=harbor]) .sound [data-mute]:after {display:none}
+  .hero:has([data-production=harbor]) .sound [data-mute]:before {margin:auto}
+}
+
+@media(orientation:landscape) and (min-width:550px) and (max-width:1100px) and (min-height:366px) and (max-height:490px) {
+  .hero:has([data-production=harbor]) .art {width:min(100%,calc((100svh - 44px)*2.12));margin-right:0;--bird-y:260;--bird-size:4}
+  .hero:has([data-production=harbor]) .art img.scene {object-position:62% 41%}
+  .hero:has([data-production=harbor]) .art:after {background:linear-gradient(90deg,#101830 0%,#101830ee 16%,#101830aa 34%,transparent 56%)}
+}
+
+.hud-nav .tour {display:none}
+@media(orientation:landscape) and (min-width:560px) and (max-height:480px) {
+  .hud-nav .tour {display:inline-flex}
+}
+@media(orientation:portrait) and (max-width:360px) {
+  .hud-nav .tour {display:inline-flex;font-size:12px;padding:0 2px;letter-spacing:0}
+  .hud-nav {gap:1px}
+}
+.trial-label {display:none}
+@media(orientation:landscape) and (min-width:550px) and (max-width:1100px) and (max-height:365px) {
+  .trial-label {display:inline-block;font-size:12px;border-right:1px solid;padding-right:.5em}
+  .hero-actions [data-go] {gap:7px;padding-inline:11px}
+  .hero:has([data-production=harbor]) .wrap {padding-block:3px 7px}
+}
+
+@media(orientation:landscape) and (min-width:550px) and (max-width:634px) and (max-height:490px) {
+  .hero:has([data-production=harbor]) .lead .actions {min-width:274px;gap:6px}
+  .hero:has([data-production=harbor]) .art {width:65%;--bird-size:3.7}
+  .hero:has([data-production=harbor]) .art img.scene {object-position:70% 45%}
+}

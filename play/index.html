@@ -95,16 +95,28 @@ body:has(#audioControls[data-corner=portrait] #volumeBox:not([hidden])) .share-r
 #return:focus-visible,#return:hover{outline:2px solid #ffc15f}
 #state{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
 @media(max-height:370px) and (orientation:landscape){#return{font-size:12px;padding:7px 9px}}
-</style></head>
+</style><link rel="stylesheet" href="./front.css?v=7261c3065daf"><link rel="stylesheet" href="../boxel-placement.css">
+</head>
 <body><canvas width="960" height="540" tabindex="0" aria-label="灯峡防衛線。Enter で出撃、WASD またはクリックで移動、クリックで敵を選択、Q で支援攻撃、E で修理、M で音の切り替え、スペースで一時停止。"></canvas>
-<header id="banner"><span>EMBERCROSS</span><b>灯峡防衛線</b></header>
+<header id="banner">
+    <div class="orders">
+      <img src="../art/135-2.png" srcset="../art/135-2.png 2.8x, ../art/135-3.png 4.2x, ../art/135-5.png 7x" width="456" height="366" alt="">
+      <div class="mission">
+        <div class="mission-code"><strong>灯峡防衛線</strong><time id="clock">00:00</time></div>
+        <div id="objective">東の空中巡洋艦を撃て</div>
+      </div>
+    </div>
+    <div class="armor"><strong>白鷺 01</strong><div class="track"><div id="hp-fill"></div></div><output id="hp-value"></output></div>
+  </header>
+  <div id="instruction" hidden></div>
+  <div id="sight" aria-hidden="true" hidden></div>
 <section id="command" aria-label="戦闘操作">
 <div id="actions">
 <button id="primary" disabled>準備中</button>
 <button id="secondary" hidden></button>
 <button id="suspend" hidden>一時停止</button>
 </div>
-<p id="guidance">戦車隊を率いて川を渡り、敵の飛行艇を撃墜しよう。</p>
+<p id="guidance">戦車隊を率いて川を渡り、空中巡洋艦を撃墜しよう。</p>
 <small>横向きにすると戦場が大きく見えます。</small>
 </section>
 <div id="audioControls" role="group" aria-label="ゲーム音量" hidden>
@@ -125,5 +137,6 @@ body:has(#audioControls[data-corner=portrait] #volumeBox:not([hidden])) .share-r
 <span id="state" role="status" aria-live="polite"></span>
 <div id="hint">EMBERCROSS　·　地形を展開中</div>
 <noscript>プレイするには JavaScript を有効にしてください。</noscript>
-<script defer src="./game-0c8936f1172e.js" integrity="sha256-DIk28RculmVJbh8W9JcSEYXC8M+BYwhICypXyuHIRco="></script>
+<script defer src="./front.js?v=fcd1ea979076"></script>
+<script defer src="./game-ce0b74775a62.js" integrity="sha256-zgt0d1piPE3QaFCEbvRngVeayk6DRZXswD8w/2/I5XU="></script>
 </body></html>
