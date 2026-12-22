@@ -61,7 +61,7 @@
   }
   #banner {
     --order-size:clamp(14px,4.15vw,19px);
-    width:min(92%,500px);
+    width:min(92%,500px,100% - env(safe-area-inset-left) - env(safe-area-inset-right));
     margin:0 auto min(2.8vh,22px);
   }
   .orders {height:5.1em;border-color:#49567a;border-left-color:#fd6c92}
@@ -114,6 +114,54 @@
 @media(max-aspect-ratio:4/5) and (max-height:510px) {
   .armor {display:none}
   #command small {display:none}
+}
+
+/* 戦果の共有は盤面を中央に保ち、再出撃と案内の下に置く。 */
+@media(max-aspect-ratio:4/5) {
+  body:has(.share-result[data-show=yes]) {
+    /* 16:9 の戦場の上を半分空ける。下は長い文言や端末の安全領域にも対応する。 */
+    grid-template-rows:calc(50dvh - 28.125vw) auto auto 1fr;
+    overflow-y:auto;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  body:has(.share-result[data-show=yes]) #banner {visibility:visible}
+  body:has(.share-result[data-show=yes]) #command small {display:none}
+  .share-result {
+    position:static;
+    grid-row:4;
+    align-self:start;
+    transform:none;
+    margin-top:min(1.5dvh,14px);
+    min-height:44px;
+    background:#0d1d31;
+    border-color:#466080;
+    border-radius:0;
+    box-shadow:none;
+  }
+  /* 4:5 ちょうどでは横画面用のリンク位置も適用される。 */
+  canvas:not([data-stage=demo]) ~ #return {
+    left:auto;
+    right:max(12px,env(safe-area-inset-right));
+    transform:none;
+  }
+}
+/* 上下の余白が狭い時は作戦欄を詰め、音量と戻るボタンから離す。 */
+@media(min-aspect-ratio:3/5) and (max-aspect-ratio:4/5) and (max-height:820px) {
+  #banner {--order-size:clamp(14px,2.35dvh,19px);margin-bottom:8px}
+  .orders {height:max(3em,calc(10dvh - 5px))}
+  .orders img {width:6.75em}
+  .mission-code {margin-bottom:.12em}
+  .armor {font-size:13px;padding-block:2px}
+  body:has(.share-result[data-show=yes]) #guidance {margin:8px 0 0}
+}
+@media(max-aspect-ratio:4/5) and (max-height:550px) {
+  body:has(.share-result[data-show=yes]) #guidance {display:none}
+}
+@media(max-aspect-ratio:4/5) and (max-height:460px) {
+  #banner {margin-bottom:5px}
+  .orders {height:3em}
+  #command {padding-top:8px}
+  #command button {min-height:44px}
 }
 
 @media not all and (max-aspect-ratio:4/5) {

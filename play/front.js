@@ -77,13 +77,20 @@
     }
     const focus=teach(g,active && guided && !message,project);
     if (sight.hidden===focus) sight.hidden=!focus;
-    const key=[focus,mode,hp,maxhp,seconds,message,!!g.boss,touch.matches,guided].join('/');
+    const key=[focus,mode,hp,maxhp,seconds,message,!!g.boss,touch.matches,portrait.matches,guided].join('/');
     if (key===last) return;
     last=key;
     const order = mode==='victory' ? '空中巡洋艦を撃墜' : mode==='defeat' ? '防衛線を突破された' :
       g.boss && mode!=='demo' ? '灯塔を守れ　主砲に注意' : '東の空中巡洋艦を撃て';
-    text($('objective'),order);
-    text($('clock'),mode==='demo'?'演習':pad(seconds/60)+':'+pad(seconds%60));
+    // 縦画面では盤面内の小さい戦績を作戦欄にも出す。集計対象と端数は終了画面に合わせる。
+    if (portrait.matches && (mode==='victory' || mode==='defeat')) {
+      const count=g.units.filter(u=>u.red && u.hp===0).length;
+      text($('objective'),(mode==='victory'?'防衛成功':'防衛失敗')+'　撃破数 '+count);
+      text($('clock'),'経過 '+g.end.toFixed(1)+'秒');
+    } else {
+      text($('objective'),order);
+      text($('clock'),mode==='demo'?'演習':pad(seconds/60)+':'+pad(seconds%60));
+    }
     text($('hp-value'),Math.max(0,hp)+'');
     $('hp-fill').style.width=Math.min(100,Math.max(0,hp/maxhp*100))+'%';
     banner.dataset.alert=hp<=150?'yes':'no';
