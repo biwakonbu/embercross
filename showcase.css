@@ -11,7 +11,9 @@
   object-fit:contain;
   image-rendering:auto;
 }
-[data-production][data-loaded=yes] :is(.actor,.companion,.lantern) {visibility:visible}
+[data-production][data-visible=yes] :is(.actor,.companion,.lantern) {visibility:visible}
+[data-production][data-moving] .actor {will-change:translate}
+[data-production][data-moving] .lantern {will-change:opacity}
 [data-production=harbor] {
   --bird-size:4;
   --bird-x:433;
@@ -20,11 +22,10 @@
 }
 [data-production=harbor] .actor {
   /* 羽ばたきと灯りを合成するときも、背後の絵と操作欄の再描画を分ける。 */
-  will-change:translate;
   filter:drop-shadow(0 2px 0 #18133186);
 }
 [data-production=harbor] .lantern {
-  opacity:var(--beam,0);
+  opacity:0;
   background:radial-gradient(circle,#fff8ca 0%,#ffc15a88 9%,#ffa23840 32%,transparent 69%);
   mix-blend-mode:screen;
 }
