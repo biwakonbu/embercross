@@ -149,3 +149,23 @@
   .hero:has([data-production=harbor]) .art {width:65%;--bird-size:3.7}
   .hero:has([data-production=harbor]) .art img.scene {object-position:70% 45%}
 }
+
+/* 再生操作とフォーカス枠を避け、既存の余白にだけ表示する。 */
+#trailer figure {position:relative}
+#trailer .trailer-status {
+  position:absolute;
+  font-size:12px;
+  line-height:18px;
+  pointer-events:none;
+}
+#trailer figure .trailer-status {
+  right:0;
+  bottom:calc(100% + 28px);
+  color:var(--cool);
+}
+#trailer .pv-screen .trailer-status {
+  top:calc(100% + 3 * var(--px));
+  left:0;
+  line-height:16px;
+  color:var(--cyan);
+}
