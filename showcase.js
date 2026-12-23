@@ -16,7 +16,7 @@
   const smooth = x => x*x*(3-2*x);
   const pulse = x => Math.sin(Math.PI*clamp(x))**2;
   const asset = (name,level) => './art/'+name+'-'+level+'.webp';
-  let visible=true, raf=0, previous, elapsed=0, replaying=false;
+  let visible=true, raf=0, previous, interval=0, elapsed=0, replaying=false;
   let rise=0, revision=0, requested='', current, ready=false;
   function density(size,cell,choices) {
     const need=size*devicePixelRatio/cell;
@@ -63,7 +63,12 @@
   }
   function tick(now) {
     raf=0;
-    if (previous!==undefined) elapsed+=Math.max(0,now-previous);
+    if (previous!==undefined) {
+      const delta=Math.max(0,now-previous);
+      // 一時停止分を復帰の1コマに詰めない。低い更新頻度が続く場合はその間隔に追従する。
+      elapsed+=Math.min(delta,Math.max(1000/30,2*interval));
+      interval=delta;
+    }
     previous=now;
     draw();
     schedule();
@@ -76,6 +81,7 @@
       cancelAnimationFrame(raf);
       raf=0;
       previous=undefined;
+      interval=0;
     }
   }
   function load(url,priority='auto') {
